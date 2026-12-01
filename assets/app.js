@@ -12,7 +12,7 @@
       const link=document.createElement('a');
       link.href=source.getAttribute('href')||'contact.html';
       link.className='mobile-menu-cta';
-      link.textContent='Request a demo';
+      link.textContent=source.textContent.trim();
       menu.appendChild(link);
     }
   }
@@ -64,9 +64,9 @@
   const experience = document.querySelector('[data-experience]');
   if(experience){
     const stages = {
-      verify: {num:'01',title:'From claim to confidence.',body:'Combine authorized identity-source evidence, specialist document checks and biometric signals in a single controlled journey.',signals:['Identity source','Document evidence','Biometric review'],evidence:['Source checks subject to authorization','Document evidence mapped','Reviewer-ready outcome'],link:'Explore verification',href:'products.html#verification'},
-      monitor: {num:'02',title:'Risk changes. Context stays.',body:'Watch permitted identity and behavioral signals over time. Surface unusual patterns with clear escalation routes instead of relying on a one-time yes or no.',signals:['Historical context','Change in behavior','Risk evaluation'],evidence:['Permitted sample signal','Illustrative risk classification','Human escalation pathway'],link:'Explore intelligence',href:'products.html#intelligence'},
-      comply: {num:'03',title:'Every action leaves a record.',body:'Keep policy decisions, reviewer reasoning, and verification events connected so institutions can explain outcomes and prepare reports.',signals:['Policy version','Reviewer record','Exported evidence'],evidence:['Reason code recorded','Decision history recorded','Auditable outcome prepared'],link:'Explore compliance',href:'products.html#compliance'}
+      verify: {num:'01',title:'Amaka consents to an identity check.',body:'The fintech invites Amaka to verify her identity. With her consent, the case brings together simulated document and liveness evidence for staff review. Live source checks require authorized access.',signals:['Identity source','Document evidence','Biometric review'],evidence:['Consent recorded','Sample evidence linked to the case','Case ready for staff review'],link:'Explore verification',href:'products.html#verification'},
+      monitor: {num:'02',title:'A risk signal prompts a closer look.',body:'A sample signal flags that the same device appeared on several applications. An analyst reviews the context and decides whether to escalate Amaka’s case. The signal alone does not decide the outcome.',signals:['Case history','Device reuse signal','Analyst review'],evidence:['Illustrative signal recorded','Context reviewed','Escalation decision documented'],link:'Explore intelligence',href:'products.html#intelligence'},
+      comply: {num:'03',title:'The reviewer records the decision.',body:'An independent reviewer examines the evidence and the analyst’s reasoning. The case records the decision, who made it, and which policy applied so the fintech can explain the outcome later.',signals:['Policy version','Reviewer record','Audit trail'],evidence:['Independent review recorded','Decision linked to evidence','Audit history retained'],link:'Explore compliance',href:'products.html#compliance'}
     };
     const tabs = [...experience.querySelectorAll('[data-stage-tab]')];
     const setStage = key => {

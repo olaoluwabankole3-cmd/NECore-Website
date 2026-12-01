@@ -332,15 +332,15 @@
 
 /* Mobile art direction: clear editorial hierarchy and one hero focal point. */
 @media(max-width:620px){
-  .hero-human .hero-human-inner{padding-top:32px;padding-bottom:68px;gap:13px}
+  .hero-human .hero-human-inner{padding-top:24px;padding-bottom:68px;gap:5px}
   .hero-human .hero-copy{width:100%;max-width:100%;padding-top:0}
   .hero-human .hero-copy .eyebrow{font-size:10px;letter-spacing:.075em;line-height:1.5}
-  .hero-human .hero-title{font-size:clamp(38px,10.6vw,48px);line-height:1.08;letter-spacing:-.053em;margin:17px 0 18px}
-  .hero-human .lead{font-size:15px;line-height:1.66;max-width:37ch}
-  .hero-human .hero-actions{margin-top:23px;gap:10px}
-  .hero-human .hero-actions .btn{min-height:51px;padding:13px 16px;border-radius:11px;font-size:13px}
-  .hero-human .hero-confidence{margin-top:19px;line-height:1.55}
-  .hero-human .hero-quiet-note{font-size:10px;line-height:1.45;margin-top:12px}
+  .hero-human .hero-title{font-size:clamp(38px,10.6vw,48px);line-height:1.08;letter-spacing:-.053em;margin:13px 0 12px}
+  .hero-human .lead{font-size:15px;line-height:1.55;max-width:37ch}
+  .hero-human .hero-actions{margin-top:17px;gap:8px}
+  .hero-human .hero-actions .btn{min-height:46px;padding:11px 12px;border-radius:11px;font-size:13px}
+  .hero-human .hero-confidence{margin-top:13px;line-height:1.55}
+  .hero-human .hero-quiet-note{font-size:10px;line-height:1.45;margin-top:8px}
   .hero-human .verify-story.toon-v6-intro{
     width:100%;max-width:510px;
     height:clamp(375px,110vw,440px);min-height:0;
@@ -360,6 +360,9 @@
   .hero-human .hero-bottom-line{display:none}
   .hero-human .hero-matrix{opacity:.12}
   .hero-human .hero-aurora{opacity:.35}
+}
+@media (min-width:370px) and (max-width:620px){
+  .hero-human .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:350px){
   .hero-human .hero-title{font-size:36px}
@@ -514,10 +517,10 @@ html.necore-intro-running.necore-intro-reveal .site-header,
 html.necore-intro-running.necore-intro-reveal .hero-human .hero-copy,
 html.necore-intro-running.necore-intro-reveal .hero-human .hero-bottom-line{
   opacity:1!important;transform:none!important;
-  transition:opacity .95s ease .15s,transform 1.05s cubic-bezier(.16,1,.3,1) .15s;
+  transition:opacity .42s ease .08s,transform .48s cubic-bezier(.16,1,.3,1) .08s;
 }
 /* Crossfade to the real hero just before the flying artwork finishes.
-   Without this the hero can abruptly flash from capture back to success. */
+   The destination shares the capture pose until the handoff completes. */
 html.necore-intro-running.necore-intro-handoff .hero-human .verify-story{
   opacity:1!important;
   transition:opacity .38s ease!important;

@@ -5,10 +5,7 @@
 */
 (()=>{
   'use strict';
-  const INTRO_TIMING={
-    capture:2400, scan:3500, success:2200,
-    arrive:720, settle:1650
-  };
+  const INTRO_TIMING={arrive:380, handoff:540, settle:720};
   const story=document.querySelector('[data-verify-story]');
   const original=story?.querySelector('.toon-stage-v6');
   if(!story||!original||typeof original.animate!=='function')return;
@@ -97,18 +94,12 @@
   ],{duration:INTRO_TIMING.arrive,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
   schedule(()=>{if(!ended)entrance.cancel()},INTRO_TIMING.arrive+40);
 
-  schedule(()=>{if(!ended)art.dataset.scene='scan'},INTRO_TIMING.capture);
-  schedule(()=>{if(!ended)art.dataset.scene='success'},INTRO_TIMING.capture+INTRO_TIMING.scan);
-
+  // Land in the capture pose. The hero's playback controls drive the scan
+  // and completion, so visitors can use the page while the story continues.
   schedule(()=>{
     if(ended)return;
     const destination=original.getBoundingClientRect();
     if(destination.width<50||destination.height<50){finish();return}
-    // Pre-align the hidden destination to success so the composited
-    // illustration can crossfade without reverting the phone to capture.
-    story.dataset.scene='success';
-    story.classList.add('is-entered');
-
     document.documentElement.classList.add('necore-intro-reveal');
     art.animate([
       {left:x+'px',top:y+'px',width:w+'px',height:h+'px',opacity:1,offset:0},
@@ -133,13 +124,12 @@
     // Overlapping two identical art stages prevents a sudden last-frame pop.
     schedule(()=>{
       if(!ended)document.documentElement.classList.add('necore-intro-handoff');
-    },INTRO_TIMING.settle-420);
-    schedule(finish,INTRO_TIMING.settle+80);
-  },INTRO_TIMING.capture+INTRO_TIMING.scan+INTRO_TIMING.success);
+    },INTRO_TIMING.settle-180);
+    schedule(finish,INTRO_TIMING.settle+50);
+  },INTRO_TIMING.handoff);
 
   // Recovery if painting, animations or a browser frame stalls.
-  schedule(finish,INTRO_TIMING.capture+INTRO_TIMING.scan+
-    INTRO_TIMING.success+INTRO_TIMING.settle+1700);
+  schedule(finish,INTRO_TIMING.handoff+INTRO_TIMING.settle+750);
   if(motion.addEventListener){
     motion.addEventListener('change',()=>{if(motion.matches)finish()},{once:true});
   }

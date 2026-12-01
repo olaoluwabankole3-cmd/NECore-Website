@@ -18,7 +18,10 @@ const paths=['index','products','solutions','developers','security','company','p
      assert.ok(await toggle.isVisible(),path+' mobile toggle at '+width);
      await toggle.click();
      assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-     assert.ok(await page.locator('.mobile-menu-cta').isVisible());
+     const mobileAction=page.locator('.mobile-menu-cta');
+     assert.ok(await mobileAction.isVisible());
+     assert.equal(await mobileAction.textContent(),'See how it works');
+     assert.equal(await mobileAction.getAttribute('href'),path==='index'?'#experience':'index.html#experience');
      await page.keyboard.press('Escape');
      assert.equal(await toggle.getAttribute('aria-expanded'),'false');
     }else{assert.ok(await page.locator('.nav-links').isVisible());assert.equal(await toggle.isVisible(),false)}
@@ -26,6 +29,13 @@ const paths=['index','products','solutions','developers','security','company','p
    }
   }
   await page.setViewportSize({width:390,height:844});
+  await page.goto(base+'index.html');
+  await page.locator('.hero-actions').getByRole('link',{name:'See how it works'}).click();
+  assert.equal(new URL(page.url()).hash,'#experience');
+  await page.getByRole('tab',{name:/understand risk/i}).click();
+  assert.match(await page.locator('[data-stage-body]').textContent(),/Amaka/);
+  await page.getByRole('tab',{name:/preserve evidence/i}).click();
+  assert.match(await page.locator('[data-stage-body]').textContent(),/independent reviewer/i);
   await page.goto(base+'products.html');
   for(const id of ['verification','intelligence','compliance','credentials']){
    assert.equal(await page.locator('#'+id).count(),1);
@@ -48,6 +58,14 @@ const paths=['index','products','solutions','developers','security','company','p
   await control.click();
   assert.equal(await control.getAttribute('aria-pressed'),'false');
   await motion.close();
+  const firstVisit=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+  await firstVisit.goto(base+'index.html');
+  await firstVisit.locator('.necore-intro-skip').waitFor({state:'detached',timeout:3000});
+  await firstVisit.locator('.hero-actions').getByRole('link',{name:'See how it works'}).click({trial:true,timeout:1500});
+  assert.equal(await firstVisit.locator('[data-verify-story]').getAttribute('data-scene'),'capture');
+  await firstVisit.locator('[data-verify-story][data-scene="scan"]').waitFor({timeout:5000});
+  await firstVisit.locator('[data-verify-story][data-scene="success"]').waitFor({timeout:6500});
+  await firstVisit.close();
   console.log('Responsive layout, navigation, section links, reduced motion and pause/skip smoke checks passed.');
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});
