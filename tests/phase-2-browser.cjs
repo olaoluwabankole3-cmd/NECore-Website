@@ -44,6 +44,10 @@ const paths=['index','products','solutions','developers','security','company','p
   assert.match(await page.locator('[data-stage-body]').textContent(),/Amaka/);
   await page.getByRole('tab',{name:/preserve evidence/i}).click();
   assert.match(await page.locator('[data-stage-body]').textContent(),/independent reviewer/i);
+  const selectedSheet = page.locator('.audit-sheet');
+  const depth = await selectedSheet.evaluate(sheet => new DOMMatrix(getComputedStyle(sheet).transform).m43);
+  assert.equal(depth,18,'selected evidence sheet moves to the front');
+  assert.equal(await selectedSheet.evaluate(sheet => getComputedStyle(sheet).transitionDuration),'0s');
   await page.goto(base+'products.html');
   for(const id of ['verification','intelligence','compliance','credentials']){
    assert.equal(await page.locator('#'+id).count(),1);
@@ -65,6 +69,14 @@ const paths=['index','products','solutions','developers','security','company','p
   assert.equal(await motion.locator('[data-verify-story]').getAttribute('data-scene'),scene);
   await control.click();
   assert.equal(await control.getAttribute('aria-pressed'),'false');
+  await motion.locator('#tab-verify').focus();
+  await motion.keyboard.press('ArrowRight');
+  assert.equal(await motion.locator('[data-experience]').getAttribute('data-stage'),'monitor');
+  await motion.waitForFunction(() => {
+    const card = document.querySelector('.signal-sheet');
+    return Math.abs(new DOMMatrix(getComputedStyle(card).transform).m43 - 18) < .1;
+  });
+  assert.equal(await motion.evaluate(() => window.gsap.version),'3.13.0');
   await motion.close();
   const firstVisit=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
   await firstVisit.goto(base+'index.html');
