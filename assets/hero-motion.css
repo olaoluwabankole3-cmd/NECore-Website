@@ -175,7 +175,7 @@
   max-width: 720px;
   height: 640px;
   min-height: 640px;
-  margin-right: -34px;
+  margin-inline: auto;
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -188,7 +188,7 @@
 .hero-human .toon-v6-intro .verify-story-bg { display: none; }
 .hero-human .toon-v6-intro .verify-story-eyebrow { display: none; }
 .hero-human .toon-v6-intro .verify-story-inner {
-  inset: 0 -23px 58px -25px;
+  inset: 0 -24px 58px;
   overflow: visible !important;
 }
 .hero-human .toon-v6-intro .toon-visual,
@@ -463,7 +463,7 @@
 }
 .necore-intro-art{
   position:fixed;z-index:601;pointer-events:none;overflow:visible;
-  transform-origin:center;will-change:left,top,width,height,opacity;
+  transform-origin:center;will-change:transform,opacity;
   background:transparent!important;border:0!important;
   box-shadow:none!important;border-radius:0!important;
   isolation:isolate;
@@ -506,6 +506,7 @@
 }
 html.necore-intro-running body{overflow:hidden!important}
 html.necore-intro-running .hero-human .verify-story{opacity:0!important}
+html.necore-intro-running .hero-human .toon-stage-v6{visibility:hidden}
 html.necore-intro-running .announcement,
 html.necore-intro-running .site-header,
 html.necore-intro-running .hero-human .hero-copy,
@@ -517,13 +518,15 @@ html.necore-intro-running.necore-intro-reveal .site-header,
 html.necore-intro-running.necore-intro-reveal .hero-human .hero-copy,
 html.necore-intro-running.necore-intro-reveal .hero-human .hero-bottom-line{
   opacity:1!important;transform:none!important;
-  transition:opacity .42s ease .08s,transform .48s cubic-bezier(.16,1,.3,1) .08s;
+  transition:opacity .85s ease .24s,transform 1s cubic-bezier(.2,.65,.3,1) .24s;
 }
-/* Crossfade to the real hero just before the flying artwork finishes.
-   The destination shares the capture pose until the handoff completes. */
+html.necore-intro-running.necore-intro-reveal .hero-human .hero-copy{
+  transition-delay:.46s;
+}
+/* Reveal the stage footer just before swapping to the aligned portrait. */
 html.necore-intro-running.necore-intro-handoff .hero-human .verify-story{
   opacity:1!important;
-  transition:opacity .38s ease!important;
+  transition:opacity .5s ease!important;
 }
 @media(max-width:620px){
   .necore-intro-art .toon-v6-scan-frame{border-radius:17px}
@@ -531,6 +534,7 @@ html.necore-intro-running.necore-intro-handoff .hero-human .verify-story{
 @media(prefers-reduced-motion:reduce){
   .necore-intro-curtain,.necore-intro-art{display:none!important}
   html.necore-intro-running body{overflow:auto!important}
+  html.necore-intro-running .hero-human .toon-stage-v6{visibility:visible}
   html.necore-intro-running .hero-human .verify-story,
   html.necore-intro-running .announcement,
   html.necore-intro-running .site-header,
@@ -595,12 +599,13 @@ html.necore-intro-running.necore-intro-handoff .hero-human .verify-story{
   position:absolute!important;inset:auto!important;
   left:50%!important;top:48%!important;
   width:100%!important;height:auto!important;aspect-ratio:670 / 460;
-  transform:translate(-50%,-50%)!important;
+  /* Align the portrait's visible center, including the phone, to the stage center. */
+  transform:translate(-44%,-50%)!important;
 }
 @media(max-width:620px){
   .hero-human .toon-v6-intro .toon-stage-v6{
     top:13px!important;width:calc(100% + 30px)!important;
-    transform:translateX(-50%)!important;
+    transform:translateX(-44%)!important;
   }
 }
 .hero-human .toon-v6-intro .toon-v6-base,

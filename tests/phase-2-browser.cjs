@@ -26,6 +26,14 @@ const paths=['index','products','solutions','developers','security','company','p
      assert.equal(await toggle.getAttribute('aria-expanded'),'false');
     }else{assert.ok(await page.locator('.nav-links').isVisible());assert.equal(await toggle.isVisible(),false)}
     assert.equal(await page.locator('.necore-intro-skip').count(),0,'reduced motion must bypass intro');
+    if(path==='index'){
+     const centerError=await page.locator('[data-verify-story]').evaluate(story=>{
+      const box=story.getBoundingClientRect();
+      const art=story.querySelector('.toon-stage-v6').getBoundingClientRect();
+      return Math.abs(art.left+art.width*.44-(box.left+box.width*.5));
+     });
+     assert.ok(centerError<3,'portrait centered in the hero at '+width);
+    }
    }
   }
   await page.setViewportSize({width:390,height:844});
@@ -60,11 +68,18 @@ const paths=['index','products','solutions','developers','security','company','p
   await motion.close();
   const firstVisit=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
   await firstVisit.goto(base+'index.html');
-  await firstVisit.locator('.necore-intro-skip').waitFor({state:'detached',timeout:3000});
+  const intro=firstVisit.locator('.necore-intro-art');
+  await intro.waitFor({state:'visible'});
+  assert.equal(await intro.getAttribute('data-scene'),'capture');
+  await firstVisit.locator('.necore-intro-art[data-scene="scan"]').waitFor({timeout:3500});
+  assert.equal(await firstVisit.locator('html.necore-intro-reveal').count(),0,'no reveal during the scan');
+  await firstVisit.locator('.necore-intro-art[data-scene="success"]').waitFor({timeout:5500});
+  assert.equal(await firstVisit.locator('html.necore-intro-reveal').count(),0,'show success before the reveal');
+  await firstVisit.locator('html.necore-intro-reveal').waitFor({timeout:3500});
+  assert.equal(await intro.getAttribute('data-scene'),'success');
+  await intro.waitFor({state:'detached',timeout:4000});
   await firstVisit.locator('.hero-actions').getByRole('link',{name:'See how it works'}).click({trial:true,timeout:1500});
-  assert.equal(await firstVisit.locator('[data-verify-story]').getAttribute('data-scene'),'capture');
-  await firstVisit.locator('[data-verify-story][data-scene="scan"]').waitFor({timeout:5000});
-  await firstVisit.locator('[data-verify-story][data-scene="success"]').waitFor({timeout:6500});
+  assert.equal(await firstVisit.locator('[data-verify-story]').getAttribute('data-scene'),'success');
   await firstVisit.close();
   console.log('Responsive layout, navigation, section links, reduced motion and pause/skip smoke checks passed.');
  }finally{await browser.close()}

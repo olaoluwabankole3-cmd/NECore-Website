@@ -46,9 +46,10 @@
   document.addEventListener('necore:intro-start',()=>{
     stop();paused=true;paint(0);
   });
+  document.addEventListener('necore:intro-success',()=>paint(2));
   document.addEventListener('necore:intro-complete',()=>{
     if(reduce.matches)return;
-    current=0;play();
+    play();
   });
   if(reduce.matches){paused=true;story.classList.add('is-entered');paint(2);toggle?.setAttribute('hidden','hidden');}
   else {paint(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{
