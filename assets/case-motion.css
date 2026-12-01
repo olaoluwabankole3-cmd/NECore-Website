@@ -1,0 +1,89 @@
+/* The selected document stays readable even when motion is unavailable. */
+.experience-visual {
+  perspective: 850px;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 46% 50%, #284d70, #112d48 63%, #0c243c);
+}
+
+.case-camera {
+  width: min(58%, 280px);
+  aspect-ratio: 1.55;
+  position: relative;
+  perspective: 850px;
+}
+
+.case-deck {
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(7deg) rotateY(-10deg);
+}
+
+.case-sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 16px;
+  color: #142f4a;
+  box-shadow: 0 14px 27px -12px rgba(2,16,31,.6);
+  backface-visibility: hidden;
+  transform: translate3d(var(--shift), var(--lift), var(--depth)) rotateZ(var(--angle));
+}
+
+/* Three slots expose the successive documents above the leading sheet. */
+.case-sheet { --shift: -5%; --lift: 12%; --depth: 18px; --angle: -6deg; }
+[data-stage="verify"] .signal-sheet,
+[data-stage="monitor"] .audit-sheet,
+[data-stage="comply"] .identity-sheet {
+  --shift: 4%; --lift: -4%; --depth: -24px; --angle: 2deg;
+}
+[data-stage="verify"] .audit-sheet,
+[data-stage="monitor"] .identity-sheet,
+[data-stage="comply"] .signal-sheet {
+  --shift: 11%; --lift: -20%; --depth: -68px; --angle: 9deg;
+}
+
+.identity-sheet { background: linear-gradient(125deg, #f3faff, #bfd7ef); }
+.signal-sheet { background: linear-gradient(125deg, #d1f2e9, #99ccca); }
+.audit-sheet { background: linear-gradient(125deg, #fff2d4, #e7d3b6); }
+.sheet-head, .sheet-face, .sheet-foot { display: flex; align-items: center; gap: .65rem; }
+.sheet-head { justify-content: space-between; }
+.sheet-head b { font-size: clamp(.9rem, 1.4vw, 1.13rem); letter-spacing: -.06em; }
+.sheet-head span, .sheet-face small, .sheet-foot { font-size: .77rem; }
+.sheet-head span { font-weight: 600; }
+.sheet-monogram {
+  display: grid;
+  place-content: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #eaf4ff;
+  background: #264e70;
+  font-size: 1.4rem;
+}
+.sheet-face small, .sheet-face strong { display: block; }
+.sheet-face strong { font-size: 1.28rem; line-height: 1.25; }
+.sheet-foot { border-top: 1px solid #173b522f; padding-top: .4rem; }
+.sheet-seal { font-size: 1rem; color: #215950; }
+.signal-bars { height: 36%; display: flex; gap: 4%; align-items: end; }
+.signal-bars i { flex: 1; background: #366e70; border-radius: 2px 2px 0 0; height: 25%; }
+.signal-bars i:nth-child(3n) { height: 42%; }
+.signal-bars i:nth-child(4n) { height: 65%; }
+.signal-bars i:nth-child(5n) { height: 90%; }
+.audit-marks { display: flex; align-items: start; justify-content: space-between; position: relative; }
+.audit-marks::before { content: ""; position: absolute; top: 4px; left: 0; right: 10%; border-top: 1px solid #99846a; }
+.audit-marks span { position: relative; font-size: .75rem; }
+.audit-marks span::before { content: ""; display: block; width: 9px; height: 9px; margin-bottom: .35rem; background: #73583c; border-radius: 50%; }
+
+@media (max-width: 540px) {
+  .case-camera { width: min(66%, 235px); aspect-ratio: 1.4; }
+  .sheet-head span, .sheet-foot, .sheet-face small, .audit-marks span { font-size: .7rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-sheet { transition: transform .85s cubic-bezier(.22, .76, .16, 1); }
+}

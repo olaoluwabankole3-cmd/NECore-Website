@@ -46,10 +46,14 @@
   document.addEventListener('necore:intro-start',()=>{
     stop();paused=true;paint(0);
   });
+  document.addEventListener('necore:intro-success',()=>paint(2));
   document.addEventListener('necore:intro-complete',()=>{
     if(reduce.matches)return;
-    stop();paused=false;current=2;play();
+    play();
   });
   if(reduce.matches){paused=true;story.classList.add('is-entered');paint(2);toggle?.setAttribute('hidden','hidden');}
-  else {paint(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{story.classList.add('is-entered');scheduleNext(stages[0].duration)}));}
+  else {paint(0);requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(paused||timer!==null||reduce.matches||document.hidden)return;
+    story.classList.add('is-entered');scheduleNext(stages[0].duration);
+  }));}
 })();
